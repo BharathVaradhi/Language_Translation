@@ -1,0 +1,7 @@
+flask>=3.0
+transformers>=4.40
+torch>=2.2
+sentencepiece
+deep-translator>=1.11
+nltk>=3.8
+sacrebleu

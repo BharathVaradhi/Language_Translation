@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinguaAI — English → Indonesian</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Ambient background orbs ──────────────────────────────── -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- ── Header ───────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">LinguaAI</span>
+    </div>
+    <div class="lang-badge">
+      <span class="lang en">EN</span>
+      <span class="arrow">→</span>
+      <span class="lang id">ID</span>
+    </div>
+  </header>
+
+  <!-- ── Hero ─────────────────────────────────────────────────── -->
+  <section class="hero">
+    <p class="hero-eyebrow">NLP-Powered Translation System</p>
+    <h1 class="hero-title">English <span class="accent">→</span> Indonesian</h1>
+    <p class="hero-sub">
+      Three engines · Neural · Dictionary · Google · One interface
+    </p>
+  </section>
+
+  <!-- ── Main card ─────────────────────────────────────────────── -->
+  <main class="container">
+    <div class="card input-card">
+      <div class="card-label">INPUT</div>
+
+      <!-- Textarea -->
+      <div class="textarea-wrap">
+        <textarea
+          id="inputText"
+          placeholder="Type or paste an English sentence…"
+          maxlength="2000"
+          spellcheck="true"
+          aria-label="English text to translate"
+        ></textarea>
+        <div class="char-count"><span id="charCount">0</span> / 2000</div>
+      </div>
+
+      <!-- Action bar -->
+      <div class="action-bar">
+        <button id="clearBtn" class="btn btn-ghost" aria-label="Clear input">
+          ✕ Clear
+        </button>
+        <button id="translateBtn" class="btn btn-primary" aria-label="Translate">
+          <span class="btn-text">Translate</span>
+          <span class="btn-spinner" hidden>
+            <span class="spinner"></span>
+          </span>
+        </button>
+      </div>
+
+      <!-- Example pills -->
+      <div class="examples">
+        <span class="examples-label">Try:</span>
+        <button class="pill" data-text="Hello, how are you today?">Hello, how are you?</button>
+        <button class="pill" data-text="Artificial intelligence is changing the world.">AI is changing the world</button>
+        <button class="pill" data-text="I love learning new languages.">I love new languages</button>
+        <button class="pill" data-text="The weather is beautiful today.">Beautiful weather today</button>
+      </div>
+    </div>
+
+    <!-- Error banner (hidden by default) -->
+    <div id="errorBanner" class="error-banner" hidden role="alert">
+      <span class="error-icon">⚠</span>
+      <span id="errorMessage">Something went wrong.</span>
+      <button id="dismissError" class="error-dismiss" aria-label="Dismiss">✕</button>
+    </div>
+
+    <!-- ── Results section ───────────────────────────────────── -->
+    <section id="results" class="results" hidden aria-live="polite">
+
+      <!-- NLP Analysis row -->
+      <div class="results-row nlp-row">
+
+        <div class="mini-card">
+          <div class="mini-label">CLEANED TEXT</div>
+          <div class="mini-value" id="cleanedText">—</div>
+        </div>
+
+        <div class="mini-card stat-card">
+          <div class="mini-label">WORDS</div>
+          <div class="mini-value stat-number" id="wordCount">—</div>
+        </div>
+
+        <div class="mini-card stat-card">
+          <div class="mini-label">SENTENCES</div>
+          <div class="mini-value stat-number" id="sentenceCount">—</div>
+        </div>
+
+        <div class="mini-card stat-card">
+          <div class="mini-label">TIME</div>
+          <div class="mini-value stat-number" id="elapsedMs">—</div>
+        </div>
+
+      </div>
+
+      <!-- Tokens -->
+      <div class="card tokens-card">
+        <div class="card-label">TOKENS</div>
+        <div id="tokensWrap" class="tokens-wrap"></div>
+      </div>
+
+      <!-- Translation cards -->
+      <div class="results-row translations-row">
+
+        <div class="card trans-card" id="card-dict">
+          <div class="engine-header">
+            <span class="engine-icon">📖</span>
+            <span class="engine-name">Dictionary</span>
+            <span class="engine-tag">Rule-Based</span>
+          </div>
+          <div class="trans-output" id="trans-dict">—</div>
+          <button class="copy-btn" data-target="trans-dict" title="Copy">⎘</button>
+        </div>
+
+        <div class="card trans-card featured" id="card-neural">
+          <div class="featured-badge">Best Quality</div>
+          <div class="engine-header">
+            <span class="engine-icon">🤖</span>
+            <span class="engine-name">Neural</span>
+            <span class="engine-tag">MarianMT</span>
+          </div>
+          <div class="trans-output" id="trans-neural">—</div>
+          <button class="copy-btn" data-target="trans-neural" title="Copy">⎘</button>
+        </div>
+
+        <div class="card trans-card" id="card-google">
+          <div class="engine-header">
+            <span class="engine-icon">🌐</span>
+            <span class="engine-name">Google</span>
+            <span class="engine-tag">Translate API</span>
+          </div>
+          <div class="trans-output" id="trans-google">—</div>
+          <button class="copy-btn" data-target="trans-google" title="Copy">⎘</button>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Footer ────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <p>LinguaAI · NLP Translation System · Flask + Helsinki-NLP MarianMT</p>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
